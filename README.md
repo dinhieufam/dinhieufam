@@ -23,6 +23,8 @@ I'm still figuring out where I belong in the world of AI—so the past two years
 - ✉️ **Email:** 24hieu.pd@vinuni.edu.vn
 - 💼 **LinkedIn:** [Link](https://www.linkedin.com/in/mrs021006/)
 
+---
+
 <div align="center">
   
 ✨ *Always open to collaborating, learning, and building cool things together!* ✨
