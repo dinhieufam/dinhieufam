@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" width="900" height="300">
+  <style>
+    text { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .name  { font-size: 40px; font-weight: 700; fill: #e6edf3; }
+    .role  { font-size: 15px; fill: #e6edf3; }
+    .dim   { font-size: 13px; fill: #7d8590; }
+    .acc   { font-size: 13px; fill: #3fb950; }
+    .lbl   { font-size: 11px; fill: #7d8590; }
+    .trail { stroke-dasharray: 600; stroke-dashoffset: 600; animation: draw 6s ease-in-out infinite; }
+    @keyframes draw { 0% { stroke-dashoffset: 600; } 70%, 100% { stroke-dashoffset: 0; } }
+    .cursor { animation: blink 1s step-end infinite; }
+    @keyframes blink { 50% { opacity: 0; } }
+  </style>
+
+  <defs>
+    <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="1" fill="#21262d"/>
+    </pattern>
+  </defs>
+
+  <!-- window -->
+  <rect x="1" y="1" width="898" height="298" rx="12" fill="#0d1117" stroke="#30363d"/>
+  <circle cx="24" cy="24" r="6" fill="#ff5f56"/>
+  <circle cx="44" cy="24" r="6" fill="#ffbd2e"/>
+  <circle cx="64" cy="24" r="6" fill="#27c93f"/>
+
+  <!-- left: identity -->
+  <text x="40" y="72" class="dim">$ vln run --episode hieu_pham_dinh</text>
+  <text x="40" y="127" class="name">Hieu Pham Dinh</text>
+  <text x="40" y="157" class="role">Research Assistant @ CAIR, VinUniversity</text>
+  <text x="40" y="182" class="dim">B.Sc. Data Science · Vision-and-Language Navigation</text>
+  <text x="40" y="232" class="acc">instruction:<tspan fill="#e6edf3"> "find efficient, reliable robot learning"</tspan></text>
+  <text x="40" y="257" class="dim">status: navigating<tspan class="cursor">_</tspan></text>
+
+  <!-- right: map -->
+  <rect x="480" y="50" width="400" height="230" fill="url(#grid)"/>
+  <path d="M500 240 H560 V170 H680 V100 H800 V210 H850" fill="none" stroke="#30363d" stroke-width="2" stroke-dasharray="4 6"/>
+  <path class="trail" d="M500 240 H560 V170 H680 V100 H800 V210 H850" fill="none" stroke="#3fb950" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- start -->
+  <rect x="494" y="234" width="12" height="12" rx="2" fill="none" stroke="#7d8590"/>
+  <text x="482" y="264" class="lbl">start</text>
+
+  <!-- waypoints -->
+  <circle cx="560" cy="170" r="6" fill="#30363d">
+    <animate attributeName="fill" values="#30363d;#30363d;#3fb950;#3fb950;#30363d" keyTimes="0;0.15;0.16;0.95;1" dur="6s" repeatCount="indefinite"/>
+  </circle>
+  <text x="572" y="188" class="lbl">learn_efficiently</text>
+
+  <circle cx="680" cy="100" r="6" fill="#30363d">
+    <animate attributeName="fill" values="#30363d;#30363d;#3fb950;#3fb950;#30363d" keyTimes="0;0.37;0.38;0.95;1" dur="6s" repeatCount="indefinite"/>
+  </circle>
+  <text x="640" y="86" class="lbl">act_reliably</text>
+
+  <circle cx="800" cy="210" r="6" fill="#30363d">
+    <animate attributeName="fill" values="#30363d;#30363d;#3fb950;#3fb950;#30363d" keyTimes="0;0.64;0.65;0.95;1" dur="6s" repeatCount="indefinite"/>
+  </circle>
+  <text x="742" y="232" class="lbl">evaluate_rigorously</text>
+
+  <!-- goal -->
+  <polygon points="850,198 854,207 864,208 856,214 859,224 850,218 841,224 844,214 836,208 846,207" fill="#30363d">
+    <animate attributeName="fill" values="#30363d;#30363d;#f0c040;#f0c040;#30363d" keyTimes="0;0.69;0.7;0.95;1" dur="6s" repeatCount="indefinite"/>
+  </polygon>
+  <text x="830" y="190" class="lbl">goal</text>
+
+  <!-- agent -->
+  <g>
+    <circle r="8" fill="#58a6ff"/>
+    <circle r="14" fill="none" stroke="#58a6ff" stroke-opacity="0.35">
+      <animate attributeName="r" values="8;16;8" dur="1.2s" repeatCount="indefinite"/>
+    </circle>
+    <animateMotion dur="6s" repeatCount="indefinite" keyPoints="0;1;1" keyTimes="0;0.7;1" calcMode="linear"
+      path="M500 240 H560 V170 H680 V100 H800 V210 H850"/>
+  </g>
+</svg>
